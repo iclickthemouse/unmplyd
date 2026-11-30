@@ -30,7 +30,7 @@ jobs:
             echo "Release $v already exists"
           else
             gh release create "$v" --draft --target "$GITHUB_SHA" --title "unmplyd ${v#v}" \
-              --notes "Download the installer for your computer below: unmplyd-Setup-*.exe for Windows, unmplyd-*-mac.dmg for a Mac, unmplyd-*-linux-x86_64.AppImage for Linux. The first time you open it, see the README for the one-time security prompt."
+              --notes "Download the installer for your computer from Assets below: \`unmplyd-Setup-${v#v}.exe\` for Windows, \`unmplyd-${v#v}-mac.dmg\` for a Mac, \`unmplyd-${v#v}-linux-x86_64.AppImage\` for Linux. The first time you open it, your computer asks if you're sure: see the README's Get started steps."
           fi
 
   build:
