@@ -13,7 +13,7 @@
   --bg:#FAFAF8; --surface:#FFFFFF; --ink:#141414; --mid:#333331; --muted:#5E5E5B;
   --rule:#D8D8D4; --hair:#ECECE8; --accent:#003FCC; --accent-ink:#FFFFFF; --accent-soft:#E7EDFB;
   --good:#1D7344; --good-soft:#E3F2E9; --warn:#9A5600; --warn-soft:#FBEFDC; --bad:#B42318; --bad-soft:#FBE7E5;
-  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --mono:'JetBrains Mono','JBM Local',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   /* the résumé paper keeps one print look in both themes */
   --p-bg:#FFFFFF; --p-ink:#141414; --p-mid:#333331; --p-muted:#5E5E5B; --p-blue:#003FCC; --p-rule:#D8D8D4; --p-hover:#E7EDFB;
 }
@@ -237,6 +237,69 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
 .paper .plogo{display:block;max-height:52px;max-width:220px;object-fit:contain;margin:0 0 10px}
 .paper.mini{padding:24px 26px;font-size:11.5px;box-shadow:none;max-height:520px;overflow:auto}
 @media print{.mast,#resumes,.sec-head,.edbar,.panel,#pvBar,#edHint{display:none!important}.paper{border:0;box-shadow:none;padding:0}}
+/* the bundled font, used when Google Fonts isn't reachable (the desktop app, or offline) */
+@font-face{font-family:"JBM Local";src:url(fonts/JetBrainsMono-Regular.ttf) format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:"JBM Local";src:url(fonts/JetBrainsMono-Bold.ttf) format("truetype");font-weight:600 800;font-display:swap}
+/* AI row in Edit with AI */
+#aiRow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px}
+#aiRow b{color:var(--ink)}
+.filepick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
+.busy::after{content:"";display:inline-block;width:10px;height:10px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kbd{font-size:11px;border:1px solid var(--rule);border-bottom-width:2px;padding:0 5px;border-radius:2px;white-space:nowrap}
+/* the guide: first-run onboarding, reopened from Guide */
+dialog.guide{width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--rule);border-top:3px solid var(--accent);background:var(--surface);color:var(--mid);box-shadow:0 30px 80px -30px rgba(0,0,0,.6);border-radius:2px;overflow:auto;overscroll-behavior:contain}
+dialog.guide::backdrop{background:rgba(13,13,12,.55)}
+.g-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--surface);z-index:2}
+.g-steps{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.g-steps li{display:flex;gap:6px;align-items:center}
+.g-steps li span{font-variant-numeric:tabular-nums}
+.g-steps li[aria-current="step"]{color:var(--accent)}
+.g-steps li.done{color:var(--ink)}
+.g-body{padding:22px 20px 18px;display:grid;gap:16px;min-width:0}
+.g-body h2{font-size:22px;letter-spacing:-.02em}
+.g-body p{margin:0}
+.g-lede{font-size:13.5px;max-width:64ch}
+.g-small{font-size:12px;color:var(--muted)}
+.g-points{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.g-points li{padding-left:18px;position:relative;font-size:13px;max-width:68ch}
+.g-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:var(--accent)}
+.g-points b{color:var(--ink)}
+.g-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 20px 16px;border-top:1px solid var(--hair);position:sticky;bottom:0;background:var(--surface);z-index:2}
+.g-foot .right{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.g-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.g-choice{font:inherit;text-align:left;display:grid;gap:4px;padding:12px 14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:2px;min-height:44px;align-content:start}
+.g-choice b{font-size:13.5px}
+.g-choice span{font-size:12px;color:var(--muted);line-height:1.45}
+.g-choice:hover{border-color:var(--accent)}
+.g-choice[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.g-box{border:1px solid var(--rule);background:var(--bg);padding:14px;display:grid;gap:10px;min-width:0}
+.g-field{display:grid;gap:4px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;min-width:0}
+.g-field input,.g-field select,.g-field textarea{font:inherit;font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--rule);padding:8px 10px;border-radius:2px;width:100%;min-width:0}
+.g-field textarea{min-height:110px;resize:vertical}
+.g-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;flex:none}
+.g-stepline{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.g-stepline > div{display:grid;gap:8px;min-width:0;flex:1}
+.drop{border:1px dashed var(--rule);padding:18px;display:grid;gap:8px;justify-items:start;background:var(--surface)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.g-status{font-size:12.5px;color:var(--muted);min-height:1.2em}
+.g-status.bad{color:var(--bad)}
+.g-status.good{color:var(--good)}
+.g-preview{display:grid;gap:8px}
+.g-preview .paper.mini{max-height:360px}
+.g-looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g-look{font:inherit;text-align:left;border:1px solid var(--rule);background:var(--surface);padding:10px;cursor:pointer;display:grid;gap:8px;border-radius:2px;color:var(--ink);align-content:start}
+.g-look:hover{border-color:var(--accent)}
+.g-look[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-look b{font-size:13px}
+.g-look span{font-size:12px;color:var(--muted);line-height:1.45}
+.g-look.corpo b{font-family:"Times New Roman",Times,serif;font-size:15px}
+.g-fit{overflow:hidden;border:1px solid var(--rule);background:var(--p-bg);pointer-events:none}
+.g-fit .paper{width:8.5in;max-width:none;border:0;box-shadow:none;margin:0}
+.g-thumb{height:230px;border-color:var(--hair)}
+#gClose{white-space:nowrap}
+@media (max-width:560px){.g-body{padding:18px 16px 14px}.g-head,.g-foot{padding-inline:16px}.g-body h2{font-size:19px}}
 </style>
 <header class="mast">
   <div class="wrap">
@@ -246,6 +309,7 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
         <h1>UNMPLYD<span class="bar"></span></h1>
       </div>
       <div class="quick">
+        <button class="btn ghost" type="button" id="guideBtn">Guide</button>
         <button class="btn" type="button" id="expBtn">Export backup</button>
         <label class="btn" for="impFile">Import backup</label><input type="file" id="impFile" accept=".json,application/json" hidden>
         <button class="btn primary" type="button" id="newTop">+ New résumé</button>
@@ -322,8 +386,9 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
         </form>
       </div>
       <div class="panel" id="askPanel" hidden>
-        <p class="muted" style="font-size:12.5px">Works with any AI assistant. Copy the prompt, paste it into the assistant you use, then paste its whole reply back here. Nothing changes until you review and apply it.</p>
-        <p class="chip accent" id="askTip" hidden style=white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px"></p>
+        <div id="aiRow"><span class="muted">AI:</span> <b id="aiName">Claude</b> <button class="btn ghost" type="button" id="aiChange">Change</button></div>
+        <p class="muted" style="font-size:12.5px" id="askIntro">Works with any AI assistant. Copy the prompt, paste it into the assistant you use, then paste its whole reply back here. Nothing changes until you review and apply it.</p>
+        <p class="chip accent" id="askTip" hidden style="white-space:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px"></p>
         <label for="askText" class="eyebrow" id="askLabel">What should change?</label>
         <textarea id="askText" placeholder="e.g. Tighten the bullets in my current role and lead with the biggest result"></textarea>
         <div class="chips" id="askChips" role="group" aria-label="Quick requests">
@@ -338,10 +403,13 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
           <label for="askPosting" class="eyebrow" style="position:absolute;left:-9999px">Job posting</label>
           <textarea id="askPosting" placeholder="Paste the job description here"></textarea>
         </details>
+        <div class="filepick" id="askFileWrap" hidden><span class="eyebrow">Your original résumé</span><label class="btn" for="askFile">Choose file</label><input type="file" id="askFile" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="muted" id="askFileName">PDF, Word or an image</span></div>
         <div class="edbar"><button class="btn primary" type="button" id="askCopy">1 · Copy prompt</button></div>
-        <label for="askReply" class="eyebrow">2 · Paste the reply</label>
-        <textarea id="askReply" placeholder="Paste the assistant's whole reply here"></textarea>
-        <div class="edbar"><button class="btn" type="button" id="askReview">3 · Review changes</button></div>
+        <div id="askManual" style="display:grid;gap:10px">
+          <label for="askReply" class="eyebrow">2 · Paste the reply</label>
+          <textarea id="askReply" placeholder="Paste the assistant's whole reply here"></textarea>
+          <div class="edbar"><button class="btn" type="button" id="askReview">3 · Review changes</button></div>
+        </div>
         <p id="askOut" aria-live="polite"></p>
         <div id="askResult" hidden style="display:grid;gap:8px">
           <div id="askDiff"></div>
@@ -364,9 +432,15 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
   </div>
 </main>
 <div class="toast" id="toast" hidden role="status"></div>
+<dialog class="guide" id="guide" aria-labelledby="gTitle">
+  <div class="g-head"><ol class="g-steps" id="gSteps" aria-label="Steps"></ol><button class="btn ghost" type="button" id="gClose" aria-label="Close the guide">✕ Close</button></div>
+  <div class="g-body" id="gBody"></div>
+  <div class="g-foot" id="gFoot"></div>
+</dialog>
 
 <script type="application/json" id="unmplyd-example">{"app":"unmplyd","version":2,"openId":"r-ops","example":true,"lastExport":null,"resumes":[{"id":"r-ops","title":"Operations","target":"Operations manager roles","status":"current","notes":"My main résumé.","design":{"preset":"unmplyd","font":"mono","accent":"#003FCC","nameCase":"upper","nameAlign":"center","nameSpacing":"wide","nameBar":true,"headings":"numbered","bullets":"square","summaryBar":true,"companyCaps":true,"skills":"stacked"},"data":{"name":"ALEX RIVERA","title":"OPERATIONS MANAGER","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Operations manager with nine years running teams, budgets and day-to-day delivery in healthcare, logistics and retail. Known for fixing slow, error-prone processes and making the fix stick.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling.","Rolled out a new scheduling system across all 12 sites in five months, on budget.","Hired and coached six clinic leads; four have since been promoted."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Operations","text":"Process improvement / Budgeting / Scheduling / Vendor management / KPIs"},{"label":"Tools","text":"Excel / Tableau / SQL basics / Asana"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"},{"bold":"Lean Six Sigma Green Belt","text":"2021"}]}]},"savedAt":"2026-11-02T10:00:00.000Z","created":"2026-09-20T10:00:00.000Z"},{"id":"r-pm","title":"Project management","target":"Program & project manager roles","status":"current","notes":"Leads with rollouts and delivery. Plain Times New Roman for conservative companies.","design":{"preset":"corpo","font":"serif","accent":"#000000","nameCase":"asis","nameAlign":"center","nameSpacing":"normal","nameBar":false,"headings":"rule","bullets":"round","summaryBar":false,"companyCaps":false,"skills":"inline"},"data":{"name":"Alex Rivera","title":"Program & Project Manager","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Program and project manager with nine years of operations experience. I plan and run multi-site rollouts, keep budgets and timelines honest, and get busy teams to adopt new ways of working.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Led the rollout of a new scheduling system across 12 clinics in five months, on budget.","Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Program management","text":"Rollout planning / Budgets / Risk tracking / Stakeholder updates / Change management"},{"label":"Tools","text":"Asana / Excel / Tableau / SQL basics"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"},{"bold":"Lean Six Sigma Green Belt","text":"2021"}]}]},"savedAt":"2026-10-25T10:00:00.000Z","created":"2026-10-25T10:00:00.000Z"},{"id":"r-supply","title":"Operations · Supply chain","target":"Warehouse and supply chain roles","status":"draft","notes":"Copied from Operations. Still tailoring.","design":{"preset":"custom","font":"mono","accent":"#1D6B45","nameCase":"upper","nameAlign":"center","nameSpacing":"wide","nameBar":true,"headings":"numbered","bullets":"square","summaryBar":true,"companyCaps":true,"skills":"stacked"},"data":{"name":"ALEX RIVERA","title":"OPERATIONS MANAGER · SUPPLY CHAIN","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Operations manager who raised on-time shipments from 91% to 98% across three warehouse shifts, now running 12 clinics. Strongest where many people, shifts and handoffs have to work as one.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling.","Rolled out a new scheduling system across all 12 sites in five months, on budget.","Hired and coached six clinic leads; four have since been promoted."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Operations","text":"Process improvement / Budgeting / Scheduling / Vendor management / KPIs"},{"label":"Tools","text":"Excel / Tableau / SQL basics / Asana"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"},{"bold":"Lean Six Sigma Green Belt","text":"2021"}]}]},"savedAt":"2026-11-04T10:00:00.000Z","created":"2026-11-03T10:00:00.000Z"},{"id":"r-old","title":"Operations (summer 2026)","target":"Operations manager roles","status":"older","notes":"Replaced by Operations in October.","design":{"preset":"custom","font":"mono","accent":"#141414","nameCase":"upper","nameAlign":"center","nameSpacing":"wide","nameBar":true,"headings":"numbered","bullets":"square","summaryBar":true,"companyCaps":true,"skills":"stacked"},"data":{"name":"ALEX RIVERA","title":"OPERATIONS MANAGER","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Experienced operations professional with a background in healthcare, logistics and retail.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Operations","text":"Process improvement / Budgeting / Scheduling / Vendor management / KPIs"},{"label":"Tools","text":"Excel / Tableau / SQL basics / Asana"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"}]}]},"savedAt":"2026-07-14T10:00:00.000Z","created":"2026-06-30T10:00:00.000Z"}],"versions":[{"id":"v-1","resumeId":"r-ops","data":{"name":"ALEX RIVERA","title":"OPERATIONS MANAGER","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Operations manager with nine years running teams, budgets and day-to-day delivery in healthcare, logistics and retail. Known for fixing slow, error-prone processes and making the fix stick.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling.","Rolled out a new scheduling system across all 12 sites in five months, on budget.","Hired and coached six clinic leads; four have since been promoted."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Operations","text":"Process improvement / Budgeting / Scheduling / Vendor management / KPIs"},{"label":"Tools","text":"Excel / Tableau / SQL basics / Asana"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"}]}]},"at":"2026-10-15T09:00:00.000Z","note":"Before adding the certification"},{"id":"v-2","resumeId":"r-ops","data":{"name":"ALEX RIVERA","title":"OPERATIONS MANAGER","contact":"Chicago, IL · alex@example.com · (555) 010-0199 · alexrivera.example","summary":"Operations manager with nine years running teams, budgets and day-to-day delivery in healthcare, logistics and retail. Known for fixing slow, error-prone processes and making the fix stick.","sections":[{"type":"experience","heading":"EXPERIENCE","entries":[{"company":"Meridian Clinics","note":"12 locations","dates":"Mar 2022 – Present","roles":[{"title":"Operations Manager","dates":"","bullets":["Run day-to-day operations for 12 outpatient clinics with 140 staff and an $18M annual budget.","Cut average patient wait time from 34 to 19 minutes by redesigning check-in and scheduling.","Rolled out a new scheduling system across all 12 sites in five months, on budget."]}],"bullets":[]},{"company":"Northstar Supply","note":"","dates":"Jun 2018 – Feb 2022","roles":[{"title":"Operations Supervisor","dates":"Jan 2020 – Feb 2022","bullets":["Supervised three shifts and 60 warehouse staff; raised on-time shipments from 91% to 98%.","Reduced picking errors by 40% with clearer slotting and a daily five-minute huddle."]},{"title":"Operations Coordinator","dates":"Jun 2018 – Dec 2019","bullets":["Built the inventory reports leadership used for weekly planning."]}],"bullets":[]},{"company":"Corner Market Co.","note":"","dates":"Aug 2015 – May 2018","roles":[{"title":"Assistant Store Manager","dates":"","bullets":["Managed scheduling, ordering and training for a 35-person store with $6M in annual sales."]}],"bullets":[]}]},{"type":"groups","heading":"CAPABILITIES","groups":[{"label":"Operations","text":"Process improvement / Budgeting / Scheduling / Vendor management / KPIs"},{"label":"Tools","text":"Excel / Tableau / SQL basics / Asana"}]},{"type":"lines","heading":"EDUCATION","lines":[{"bold":"State University","text":"B.S., Business Administration"},{"bold":"Lean Six Sigma Green Belt","text":"2021"}]}]},"at":"2026-11-01T16:00:00.000Z","note":"Before adding the coaching bullet"}]}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>window.jspdf || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>');</script>
 <script>
 (function(){
   "use strict";
@@ -383,6 +457,29 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
        {type:"groups", heading, groups:[{label, text}]},
        {type:"lines", heading, lines:[{bold, text}]} ]} */
   const KEY = "unmplyd:resumes:v1";
+  // The desktop app (desktop/preload.js) adds window.unmplydDesktop. In a browser it's absent and everything works as before.
+  const DESK = window.unmplydDesktop || null;
+  const SAVED_WHERE = DESK ? "Saved on this computer" : "Saved in this browser";
+  // Settings live apart from the library, so backups stay portable.
+  const SKEY = "unmplyd:settings:v1";
+  const AI_CHOICES = ["claude", "chatgpt", "other", "key"];
+  const DEFAULT_MODELS = { anthropic: "claude-sonnet-5-5", openai: "gpt-6.2-astra" };
+  const MODEL_RE = /^[A-Za-z0-9._:-]{1,80}$/;
+  const SET = (() => {
+    const out = { onboarded: false, ai: "claude", provider: "anthropic", models: Object.assign({}, DEFAULT_MODELS) };
+    try {
+      const s = JSON.parse(localStorage.getItem(SKEY) || "null");
+      if(s && typeof s === "object"){
+        out.onboarded = !!s.onboarded;
+        if(AI_CHOICES.includes(s.ai)) out.ai = s.ai;
+        if(s.provider === "openai" || s.provider === "anthropic") out.provider = s.provider;
+        if(s.models) for(const p of ["anthropic", "openai"]) if(MODEL_RE.test(s.models[p] || "")) out.models[p] = s.models[p];
+      }
+    } catch(e){}
+    if(out.ai === "key" && !DESK) out.ai = "claude";
+    return out;
+  })();
+  function saveSettings(){ try { localStorage.setItem(SKEY, JSON.stringify(SET)); } catch(e){} }
   const FONT_R = "fonts/JetBrainsMono-Regular.ttf", FONT_B = "fonts/JetBrainsMono-Bold.ttf";
   const STATUSES = ["current", "draft", "older"];
   const TONE = { current: "good", draft: "warn", older: "" };
@@ -473,14 +570,26 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
     out.versions = (Array.isArray(d.versions) ? d.versions : []).filter(v => v && v.id && v.resumeId && v.data).map(v => ({ id: String(v.id), resumeId: String(v.resumeId), data: sanitize(v.data), at: v.at || nowIso(), note: String(v.note || "") }));
     return out;
   }
-  function readStore(){ try { const raw = localStorage.getItem(KEY); return raw ? normalize(JSON.parse(raw)) : null; } catch(e){ return null; } }
+  function readStore(){
+    // The desktop app keeps the library in a file on the computer; it wins over browser storage.
+    if(DESK && DESK.library.initial){ try { return normalize(JSON.parse(DESK.library.initial)); } catch(e){} }
+    try { const raw = localStorage.getItem(KEY); return raw ? normalize(JSON.parse(raw)) : null; } catch(e){ return null; }
+  }
   function exampleData(){ try { const d = normalize(JSON.parse($("unmplyd-example").textContent)); d.example = true; return d; } catch(e){ return normalize(null); } }
   let S = null, pending = null;
   function persist(){ clearTimeout(pending); pending = setTimeout(flush, 500); status("Saving…"); }
   function flush(){
     clearTimeout(pending); pending = null;
-    try { localStorage.setItem(KEY, JSON.stringify(S)); status("All changes saved"); $("syncnote").textContent = "Saved in this browser"; }
-    catch(e){ status("Not saved: this browser blocked storage. Export a backup"); $("syncnote").textContent = "Not saved: export a backup before you close this page"; }
+    const json = JSON.stringify(S);
+    if(DESK){
+      let res = null; try { res = DESK.library.save(json); } catch(e){}
+      try { localStorage.setItem(KEY, json); } catch(e){}
+      if(res && res.ok){ status("All changes saved"); $("syncnote").textContent = SAVED_WHERE; }
+      else { status("Not saved: " + ((res && res.error) || "couldn't write the file") + ". Export a backup"); $("syncnote").textContent = "Not saved: export a backup before you close the app"; }
+    } else {
+      try { localStorage.setItem(KEY, json); status("All changes saved"); $("syncnote").textContent = SAVED_WHERE; }
+      catch(e){ status("Not saved: this browser blocked storage. Export a backup"); $("syncnote").textContent = "Not saved: export a backup before you close this page"; }
+    }
     renderLibrary();
   }
   window.addEventListener("pagehide", () => { if(pending) flush(); });
@@ -591,9 +700,9 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
   });
 
   /* example, backup */
-  $("freshSlot").replaceWith(Object.assign(twoClick("Start fresh", "Erase the example data?", () => { S = normalize(null); E.id = null; flush(); render(); openNew(); toast("Clean slate. Add your résumé"); }, "primary"), { id: "freshSlot" }));
+  $("freshSlot").replaceWith(Object.assign(twoClick("Start fresh", "Erase the example data?", () => { S = normalize(null); E.id = null; flush(); render(); openGuide("ai"); }, "primary"), { id: "freshSlot" }));
   $("hideExample").addEventListener("click", () => { S.example = false; flush(); });
-  $("expBtn").addEventListener("click", () => { S.lastExport = nowIso(); flush(); const c = clone(S); c.example = false; saveFile("unmplyd-backup-" + today() + ".json", new Blob([JSON.stringify(c, null, 1)], { type: "application/json" })); toast("Backup downloaded"); });
+  $("expBtn").addEventListener("click", () => { S.lastExport = nowIso(); flush(); const c = clone(S); c.example = false; saveFile("unmplyd-backup-" + today() + ".json", new Blob([JSON.stringify(c, null, 1)], { type: "application/json" })); if(!DESK) toast("Backup downloaded"); });
   $("impFile").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
     let d; try { const raw = JSON.parse(await f.text()); if(!raw || !Array.isArray(raw.resumes)) throw 0; d = normalize(raw); d.example = false; } catch(err){ toast("That file isn't an unmplyd backup"); return; }
@@ -801,22 +910,104 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
   /* ---------- AI edits, with any assistant ---------- */
   const CHIPS = { tighten: "Tighten every bullet so each fits on one or two lines, without losing any facts or numbers.", verbs: "Use stronger, more specific verbs at the start of each bullet.", results: "Rewrite the bullets so each one leads with the result, keeping every fact.", shorter: "Shorten the summary and the least important bullets so the résumé takes up less space.", tailor: "Tailor the summary and bullets to the job posting below. Reorder and reword for fit; don't add anything that isn't already true." };
   const ASK = {
-    edit: { label: "What should change?", ph: "e.g. Tighten the bullets in my current role and lead with the biggest result", tip: "" },
-    import: { label: "Paste your current résumé as plain text", ph: "Paste your whole résumé here (copy it out of a PDF or Word file)", tip: "To match your original design too, attach your original résumé file (PDF, Word or a screenshot) in the same AI chat when you paste the prompt." },
-    design: { label: "Anything to know about your original design? (optional)", ph: "e.g. The name is in dark green and the headings are underlined", tip: "Attach your original résumé file (PDF, Word or a screenshot) in your AI chat, then paste this prompt with it. The assistant maps its look onto unmplyd's design options." }
+    edit: { label: "What should change?", ph: "e.g. Tighten the bullets in my current role and lead with the biggest result", tip: "", keyTip: "" },
+    import: { label: "Your current résumé as plain text (optional)", ph: "Paste your whole résumé here, or leave this empty and attach your résumé file in the AI chat", tip: "Attach your original résumé file (PDF, Word or a screenshot) in the AI chat when you paste the prompt. Its text and its design both come across.", keyTip: "Choose your résumé file below, or paste its text here." },
+    design: { label: "Anything to know about your original design? (optional)", ph: "e.g. The name is in dark green and the headings are underlined", tip: "Attach your original résumé file (PDF, Word or a screenshot) in your AI chat, then paste this prompt with it. The assistant maps its look onto unmplyd's design options.", keyTip: "Choose your original résumé as a PDF or an image. The assistant maps its look onto unmplyd's design options." }
   };
+
+  /* which assistant: Claude or ChatGPT in the browser (copy and paste), any other chat, or an API key in the desktop app */
+  const AI_URLS = { claude: "https://claude.ai/new", chatgpt: "https://chatgpt.com/" };
+  const keyMode = () => !!DESK && SET.ai === "key";
+  function aiName(){ if(SET.ai === "key") return SET.provider === "openai" ? "ChatGPT" : "Claude"; return { claude: "Claude", chatgpt: "ChatGPT", other: "your AI assistant" }[SET.ai]; }
+  const aiPoss = () => SET.ai === "other" ? "the assistant's" : aiName() + "'s";
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+  const pasteKey = () => el("span", { class: "kbd" }, isMac ? "⌘V" : "Ctrl+V");
+  let AIS = null; // the desktop app's key status
+  async function refreshAiStatus(){ if(DESK){ try { AIS = await DESK.ai.status(); } catch(e){ AIS = null; } } return AIS; }
+  const keyReady = () => keyMode() && !!(AIS && AIS[SET.provider] && AIS[SET.provider].connected);
+  async function handOff(prompt){
+    const ok = await copyText(prompt);
+    if(AI_URLS[SET.ai]) window.open(AI_URLS[SET.ai], "_blank", "noopener");
+    return ok;
+  }
+  // Some browsers block the new tab; this link is the way through.
+  function openLink(host){ if(host && AI_URLS[SET.ai]) host.append(" If it didn't open: ", el("a", { href: AI_URLS[SET.ai], target: "_blank", rel: "noopener" }, "open " + aiName() + " ↗")); }
+  async function askAi(prompt, file){
+    const res = await DESK.ai.ask({ provider: SET.provider, model: SET.models[SET.provider], prompt, file: file || null });
+    if(!res || !res.ok) throw new Error((res && res.error) || "Something went wrong. Try again.");
+    return res.text;
+  }
+  /* reading a résumé file: PDFs and images go to the AI as they are; Word files are turned into text here */
+  const FILE_KINDS = { "application/pdf": "pdf", "image/png": "image", "image/jpeg": "image", "image/webp": "image", "image/gif": "image", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx" };
+  async function readResumeFile(f){
+    const kind = FILE_KINDS[f.type] || (/\.docx$/i.test(f.name) ? "docx" : /\.pdf$/i.test(f.name) ? "pdf" : null);
+    if(!kind) throw new Error("Use a PDF, a Word file (.docx) or an image (PNG or JPG).");
+    if(f.size > 15 * 1024 * 1024) throw new Error("That file is over 15 MB. Save a smaller PDF and try again.");
+    const buf = await f.arrayBuffer();
+    if(kind === "docx"){
+      let text = ""; try { text = await docxText(buf); } catch(e){}
+      if(text.length < 40) throw new Error("Couldn't find the text in that Word file. Paste the text instead, or save it as a PDF.");
+      return { name: f.name, kind, text };
+    }
+    return { name: f.name, kind, type: kind === "pdf" ? "application/pdf" : f.type, data: b64(buf) };
+  }
+  async function docxText(buf){
+    // A .docx is a zip file; the text is in word/document.xml.
+    const u8 = new Uint8Array(buf), dv = new DataView(buf), dec = new TextDecoder();
+    let eocd = -1;
+    for(let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--){ if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; } }
+    if(eocd < 0) throw new Error("not a zip");
+    let p = dv.getUint32(eocd + 16, true);
+    for(let n = dv.getUint16(eocd + 10, true); n > 0; n--){
+      if(dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+      if(name !== "word/document.xml") continue;
+      const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = u8.subarray(start, start + size);
+      const xml = method === 0 ? dec.decode(raw) : method === 8 ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : "";
+      const doc = new DOMParser().parseFromString(xml, "application/xml"), W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main", lines = [];
+      for(const para of doc.getElementsByTagNameNS(W, "p")){
+        let line = "";
+        (function walk(node){ for(const c of node.childNodes){ if(c.nodeType !== 1) continue; if(c.namespaceURI === W && c.localName === "t") line += c.textContent; else if(c.namespaceURI === W && c.localName === "tab") line += "\t"; else if(c.namespaceURI === W && (c.localName === "br" || c.localName === "cr")) line += "\n"; else if(c.localName !== "p") walk(c); } })(para);
+        lines.push(line);
+      }
+      return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+    throw new Error("no document.xml");
+  }
+
+  let askFile = null;
+  function syncAskUi(){
+    const km = keyMode(), m = ASK[E.mode] || ASK.edit;
+    $("aiName").textContent = aiName() + (km ? " (API key)" : "");
+    $("askManual").hidden = km;
+    $("askFileWrap").hidden = !(km && E.mode !== "edit");
+    $("askIntro").textContent = km
+      ? "Asks " + aiName() + " directly with your API key. Nothing changes until you review and apply the result."
+      : "Copy the prompt" + (AI_URLS[SET.ai] ? " and " + aiName() + " opens in your browser" : "") + ". Paste it into the chat and send it, then paste the whole reply back here. Nothing changes until you review and apply it.";
+    $("askCopy").textContent = km ? "Ask " + aiName() : "1 · Copy prompt" + (AI_URLS[SET.ai] ? " & open " + aiName() : "");
+    const tip = km ? m.keyTip : m.tip;
+    $("askTip").textContent = tip; $("askTip").hidden = !tip;
+  }
   function openAsk(mode){
-    E.mode = ASK[mode] ? mode : "edit"; E.proposal = null;
+    E.mode = ASK[mode] ? mode : "edit"; E.proposal = null; askFile = null;
     const m = ASK[E.mode];
     $("askLabel").textContent = m.label; $("askText").placeholder = m.ph;
-    $("askTip").textContent = m.tip; $("askTip").hidden = !m.tip;
+    $("askFileName").textContent = "PDF, Word or an image";
     $("postBox").hidden = E.mode !== "edit"; $("askChips").hidden = E.mode === "design";
     if(E.mode !== "edit") $("askText").value = "";
     $("askReply").value = ""; $("askOut").textContent = ""; $("askResult").hidden = true; $("askDiff").replaceChildren();
-    $("histPanel").hidden = true; $("designPanel").hidden = true; $("askPanel").hidden = false; $("askText").focus();
+    $("histPanel").hidden = true; $("designPanel").hidden = true; $("askPanel").hidden = false;
+    syncAskUi(); $("askText").focus();
   }
   function closeAsk(){ E.proposal = null; $("askPanel").hidden = true; $("askDiff").replaceChildren(); $("askResult").hidden = true; $("askOut").textContent = ""; }
   $("askBtn").addEventListener("click", () => { if($("askPanel").hidden) openAsk("edit"); else closeAsk(); });
+  $("aiChange").addEventListener("click", () => openGuide("ai", true));
+  $("askFile").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if(!f) return;
+    try { askFile = await readResumeFile(f); $("askFileName").textContent = askFile.name + (askFile.kind === "docx" ? " (its text)" : ""); }
+    catch(err){ askFile = null; $("askFileName").textContent = "PDF, Word or an image"; toast(err.message); }
+  });
   $("askChips").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-chip]"); if(!b) return;
     if(b.dataset.chip === "import"){ openAsk("import"); return; }
@@ -847,7 +1038,8 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
       "Résumé JSON:", JSON.stringify(resume)].filter(Boolean).join("\n");
   }
   function importPrompt(text){
-    return ["Convert the résumé below into JSON, and describe its design if you can see the original file.", "",
+    // With no text, the résumé comes from the file attached in the chat (or sent with the API request).
+    return [text ? "Convert the résumé below into JSON, and describe its design if you can see the original file." : "Convert the résumé in the attached file (PDF, Word document or image) into JSON, and describe its design.", "",
       "Reply with ONLY this JSON, no commentary and no code fences:",
       '{"resume": RESUME, "design": DESIGN or null}', "",
       "RESUME has exactly this structure:", SCHEMA,
@@ -857,8 +1049,7 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
       "- Copy the wording exactly. Don't rewrite, add or drop anything. Use \"\" for anything that isn't there.", "",
       "DESIGN: if the original résumé file (PDF, Word document or image) is attached to this conversation, fill it in from the file's formatting with exactly this structure:", DESIGN_SCHEMA,
       ...DESIGN_RULES,
-      "If you can only see the pasted text, set \"design\" to null.", "",
-      "Résumé text:", text].join("\n");
+      ...(text ? ["If you can only see the pasted text, set \"design\" to null.", "", "Résumé text:", text] : ["If no file is attached, reply with {\"error\": \"no file\"} instead."])].join("\n");
   }
   function designPrompt(note){
     return ["Look at the original résumé file attached to this conversation (PDF, Word document or image) and describe its design.", "",
@@ -869,14 +1060,33 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
   }
   $("askCopy").addEventListener("click", async () => {
     const r = cur(); if(!r) return;
-    const text = $("askText").value.trim();
-    let p;
-    if(E.mode === "import"){ if(text.length < 40){ toast("Paste your résumé text first"); $("askText").focus(); return; } p = importPrompt(text); }
-    else if(E.mode === "design") p = designPrompt(text);
+    const text = $("askText").value.trim(), km = keyMode();
+    let p, file = null;
+    if(E.mode === "import"){
+      if(km && askFile && askFile.kind === "docx") p = importPrompt(text || askFile.text);
+      else if(km && askFile){ p = importPrompt(text); file = askFile; }
+      else if(km && text.length < 40){ toast("Choose your résumé file, or paste its text first"); return; }
+      else if(text && text.length < 40){ toast("Paste your whole résumé, or leave the box empty and attach the file in the chat"); $("askText").focus(); return; }
+      else p = importPrompt(text);
+    }
+    else if(E.mode === "design"){
+      if(km){ if(!askFile || askFile.kind === "docx"){ toast("Choose your original résumé as a PDF or an image"); return; } file = askFile; }
+      p = designPrompt(text);
+    }
     else { if(!text){ toast("Say what you'd like changed first"); $("askText").focus(); return; } p = editPrompt(r.data, text, $("askPosting").value.trim()); }
-    const extra = E.mode === "edit" ? "" : " Attach your original résumé file in that chat too.";
-    if(await copyText(p)) $("askOut").textContent = "Prompt copied. Paste it into your AI assistant," + (extra ? " attach your original résumé file," : "") + " then paste its whole reply in step 2.";
-    else { $("askReply").value = p; $("askOut").textContent = "Your browser blocked copying, so the prompt is in the reply box. Copy it from there, then replace it with the reply." + extra; }
+    if(km){
+      await refreshAiStatus();
+      if(!keyReady()){ openGuide("ai", true); return; }
+      const b = $("askCopy"); b.disabled = true; b.classList.add("busy");
+      $("askResult").hidden = true; $("askOut").textContent = aiName() + " is working on it. This can take up to a minute.";
+      try { $("askReply").value = await askAi(p, file ? { name: file.name, type: file.type, data: file.data } : null); review(); }
+      catch(err){ $("askOut").textContent = err.message; }
+      finally { b.disabled = false; b.classList.remove("busy"); }
+      return;
+    }
+    const attach = E.mode === "edit" ? "" : " attach your original résumé file,";
+    if(await handOff(p)){ $("askOut").textContent = "Prompt copied." + (AI_URLS[SET.ai] ? " " + aiName() + " is opening in your browser." : "") + " Paste it into the chat," + attach + " send it, then paste the whole reply in step 2."; if(!DESK) openLink($("askOut")); }
+    else { $("askReply").value = p; $("askOut").textContent = "Copying was blocked, so the prompt is in the reply box. Copy it from there, then replace it with the reply." + (attach ? " Attach your original résumé file in the chat too." : ""); }
   });
   function parseReply(t){ let s = String(t || "").trim(); const f = s.match(/```(?:json)?\s*([\s\S]*?)```/i); if(f) s = f[1].trim(); const a = s.indexOf("{"), b = s.lastIndexOf("}"); if(a < 0 || b < a) throw 0; return JSON.parse(s.slice(a, b + 1)); }
   function looksLikeDesign(o){ return !!o && typeof o === "object" && !Array.isArray(o) && ["font", "accent", "headings", "bullets", "nameCase"].some(k => k in o); }
@@ -901,9 +1111,20 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
     }
     return parts.join(" · ");
   }
-  $("askReview").addEventListener("click", () => {
+  $("askReview").addEventListener("click", () => review());
+  function parseImport(t){ // shared by the guide: {data, design} or {error}
+    let obj; try { obj = parseReply(t); } catch(e){ return { error: "That reply isn't valid JSON. Check you pasted the whole reply, or ask the assistant to reply with the JSON only." }; }
+    if(obj && obj.error && !obj.resume) return { error: "The assistant couldn't see your résumé. Attach the file in the chat (or paste its text) and try again." };
+    let res = obj, des = null;
+    if(obj && typeof obj === "object" && obj.resume && typeof obj.resume === "object"){ res = obj.resume; des = looksLikeDesign(obj.design) ? obj.design : null; }
+    if(!res || typeof res !== "object" || !Array.isArray(res.sections) || !res.sections.length) return { error: "That doesn't look like a résumé (it has no sections). Ask the assistant to keep the same structure." };
+    let nd = null; if(des){ nd = sanitizeDesign(des); nd.preset = "original"; }
+    return { data: sanitize(res), design: nd };
+  }
+  function review(){
     const r = cur(); if(!r) return; $("askResult").hidden = true; E.proposal = null;
     let obj; try { obj = parseReply($("askReply").value); } catch(e){ $("askOut").textContent = "That reply isn't valid JSON. Check you pasted the whole reply, or ask the assistant to reply with the JSON only."; return; }
+    if(E.mode === "import" && obj && obj.error && !obj.resume){ $("askOut").textContent = "The assistant couldn't see your résumé. Attach the file in the chat (or paste its text above) and try again."; return; }
     if(E.mode === "design"){
       const des = looksLikeDesign(obj) ? obj : looksLikeDesign(obj && obj.design) ? obj.design : null;
       if(!des){ $("askOut").textContent = obj && obj.error ? "The assistant couldn't see a file. Attach your original résumé (PDF, Word or a screenshot) in the chat and try again." : "That reply doesn't describe a design. Paste the whole reply, or ask the assistant to answer with the design JSON only."; return; }
@@ -934,7 +1155,7 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
       ...rows.slice(0, 80).map(x => el("div", { class: "diffrow" }, el("div", { class: "eyebrow", style: "letter-spacing:.08em" }, label(x.path, x.neu ? res : r.data)), x.old ? el("del", null, x.old) : null, x.neu ? el("ins", null, x.neu) : el("span", { class: "muted" }, "(removed)"))),
       rows.length > 80 ? el("p", { class: "muted" }, "…and " + (rows.length - 80) + " more.") : null);
     $("askResult").hidden = false;
-  });
+  }
   $("askApply").addEventListener("click", () => {
     const r = cur(), pr = E.proposal; if(!r || !pr) return;
     if(pr.data){ snapshot(r, pr.note); r.data = clone(pr.data); }
@@ -1083,10 +1304,231 @@ form.ed input[type=color]{width:44px;height:30px;padding:2px;cursor:pointer}
   }
   $("pdfBtn").addEventListener("click", () => downloadPdf(cur()));
 
+  /* ---------- the guide: first-run onboarding, reopened from Guide ---------- */
+  const GSTEPS = [["welcome", "Welcome"], ["ai", "Your AI"], ["resume", "Your résumé"], ["look", "Look"], ["done", "Done"]];
+  const G = {};
+  const gdlg = $("guide");
+  function openGuide(step, only){
+    Object.assign(G, { step: step || "welcome", only: !!only, file: null, text: "", reply: "", parsed: null, title: "", createdId: null, look: null, status: "", tone: "", busy: false, keyStatus: "", keyTone: "" });
+    renderGuide();
+    if(!gdlg.open){ if(gdlg.showModal) gdlg.showModal(); else gdlg.setAttribute("open", ""); }
+    fitPapers();
+    refreshAiStatus().then(() => { if(gdlg.open && !G.busy) renderGuide(); });
+  }
+  function closeGuide(){ if(gdlg.open) gdlg.close(); }
+  gdlg.addEventListener("close", () => {
+    if(!SET.onboarded){ SET.onboarded = true; saveSettings(); if(!G.createdId) toast("Reopen the guide anytime with Guide, top right"); }
+    syncAskUi();
+    if(G.createdId && findR(G.createdId)){ const id = G.createdId; G.createdId = null; openInEditor(id, true); }
+  });
+  $("gClose").addEventListener("click", closeGuide);
+  $("guideBtn").addEventListener("click", () => openGuide("welcome"));
+  function gGo(step){
+    G.step = step; G.status = ""; G.tone = ""; renderGuide(); gdlg.scrollTop = 0;
+    const h = $("gTitle"); if(h){ h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  function gStatus(msg, tone){ G.status = msg; G.tone = tone || ""; const n = $("gStatus"); if(n){ n.textContent = msg; n.className = "g-status" + (G.tone ? " " + G.tone : ""); } }
+  function stepLine(n, ...kids){ return el("div", { class: "g-stepline" }, el("span", { class: "g-num", "aria-hidden": "true" }, String(n)), el("div", null, ...kids)); }
+  function plainPaper(d, D){ const m = el("div", { class: "paper readonly" }); applyDesign(m, D); m.append(...build(d, false, false, D)); return m; }
+  // Previews show a whole letter-size page scaled to fit their box.
+  function fitPapers(){ requestAnimationFrame(() => document.querySelectorAll("#guide .g-fit").forEach(box => { const p = box.firstElementChild; if(p && box.clientWidth) p.style.zoom = String(Math.min(1, (box.clientWidth - 2) / 816)); })); }
+  window.addEventListener("resize", () => { if(gdlg.open) fitPapers(); });
+  function renderGuide(){
+    const idx = GSTEPS.findIndex(s => s[0] === G.step), b = [], f = [];
+    $("gSteps").hidden = G.only;
+    $("gSteps").replaceChildren(...GSTEPS.map(([, label], i) => el("li", { class: i < idx ? "done" : null, "aria-current": i === idx ? "step" : null }, el("span", null, String(i + 1).padStart(2, "0")), label)));
+    const back = (to) => el("button", { class: "btn", type: "button", onclick: () => gGo(to) }, "← Back");
+    const next = (label, fn, off) => el("button", { class: "btn primary", type: "button", onclick: fn, disabled: off ? true : null, autofocus: off ? null : true }, label);
+
+    if(G.step === "welcome"){
+      b.push(el("p", { class: "eyebrow" }, "Welcome to unmplyd"), el("h2", { id: "gTitle" }, "Bespoke résumés, kept track of"),
+        el("ul", { class: "g-points" },
+          el("li", null, el("b", null, "A designed page you edit by clicking. "), "Your résumé keeps the look of your original. Click any line to change it, then download a clean PDF."),
+          el("li", null, el("b", null, "Every version, kept. "), "One résumé for each kind of role, tailored copies for single jobs, and a history you can always go back to."),
+          el("li", null, el("b", null, "Bring your own AI. "), "Claude or ChatGPT turns your current résumé into an editable one and suggests edits. Nothing changes until you approve it."),
+          el("li", null, el("b", null, "Private. "), DESK ? "Your résumés are saved on this computer, not in the cloud." : "Everything is saved in this browser, not in the cloud.")),
+        S.example ? el("p", { class: "g-small" }, "Setting up replaces the example résumés with yours.") : null);
+      f.push(el("button", { class: "btn", type: "button", onclick: closeGuide }, S.example ? "Look around the examples first" : "Close"),
+        el("span", { class: "right" }, next("Set up with my résumé →", () => gGo("ai"))));
+    }
+
+    if(G.step === "ai"){
+      const needKey = () => { if(SET.ai === "key" && !keyReady()){ G.keyStatus = "Save and test a key first, or pick another option."; G.keyTone = "bad"; renderGuide(); return true; } return false; };
+      const opts = [["claude", "Claude", "Opens claude.ai with the prompt copied. You paste it, send it, and copy the reply back. A free account works."],
+        ["chatgpt", "ChatGPT", "Opens chatgpt.com with the prompt copied. Same steps."],
+        ["other", "Another assistant", "Copies the prompt for Gemini, Copilot or any chat you like."]];
+      if(DESK) opts.push(["key", "One click, with an API key", "No copying and pasting. Uses your own Claude or ChatGPT API key, billed by Anthropic or OpenAI."]);
+      b.push(el("p", { class: "eyebrow" }, G.only ? "AI settings" : "Step 1 of 3"), el("h2", { id: "gTitle" }, "Which AI do you use?"),
+        el("p", { class: "g-lede" }, "unmplyd uses an AI assistant to read your résumé and to suggest edits. You check every change before it's applied."),
+        el("div", { class: "g-choices", role: "radiogroup", "aria-label": "AI assistant" }, opts.map(([k, t, d]) => el("button", { class: "g-choice", type: "button", role: "radio", "aria-checked": SET.ai === k ? "true" : "false",
+          onclick: () => { SET.ai = k; saveSettings(); G.keyStatus = ""; G.keyTone = ""; renderGuide(); syncAskUi(); } }, el("b", null, t), el("span", null, d)))),
+        SET.ai === "key" && DESK ? keyBox() : null,
+        DESK ? null : el("p", { class: "g-small" }, "Want it in one click? The unmplyd desktop app can use your own API key instead of copy and paste."));
+      if(G.only) f.push(el("span", { class: "right" }, next("Done", () => { if(!needKey()) closeGuide(); })));
+      else f.push(back("welcome"), el("span", { class: "right" }, next("Next →", () => { if(!needKey()) gGo("resume"); })));
+    }
+
+    if(G.step === "resume"){
+      const km = keyMode(), nm = aiName();
+      const name = el("input", { value: G.title, placeholder: "e.g. Operations, or Product manager roles", autocomplete: "off" });
+      name.addEventListener("input", () => { G.title = name.value; });
+      const text = el("textarea", { placeholder: "Paste your whole résumé here (copy it out of your PDF or Word file)" }); text.value = G.text;
+      text.addEventListener("input", () => { G.text = text.value; });
+      const pasteBox = el("details", { open: G.text ? true : null }, el("summary", { class: "g-small", style: "cursor:pointer" }, "No file handy? Paste the text instead"), el("label", { class: "g-field", style: "margin-top:8px" }, "Your résumé as plain text", text));
+      b.push(el("p", { class: "eyebrow" }, "Step 2 of 3"), el("h2", { id: "gTitle" }, "Add your résumé"), el("label", { class: "g-field" }, "Give it a name", name));
+      if(km){
+        const input = el("input", { type: "file", id: "gFile", hidden: true, accept: ".pdf,.docx,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+        input.addEventListener("change", () => { const fl = input.files && input.files[0]; input.value = ""; if(fl) guidePick(fl); });
+        const drop = el("div", { class: "drop" },
+          el("b", { style: "color:var(--ink)" }, G.file ? G.file.name : "Drop your résumé here"),
+          el("span", { class: "g-small" }, G.file ? (G.file.kind === "docx" ? "Word file: its text comes across, and you pick a look in the next step." : "Ready to read.") : "PDF, Word or an image (PNG or JPG)"),
+          el("span", { class: "g-row" }, el("label", { class: "btn", for: "gFile" }, G.file ? "Choose a different file" : "Choose a file"), input));
+        drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+        drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+        drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const fl = e.dataTransfer.files && e.dataTransfer.files[0]; if(fl) guidePick(fl); });
+        b.push(el("p", { class: "g-lede" }, "Choose your current résumé. " + nm + " reads it and turns it into an editable page in the same style."), drop, pasteBox,
+          el("div", { class: "g-row" }, el("button", { class: "btn" + (G.parsed ? "" : " primary") + (G.busy ? " busy" : ""), type: "button", disabled: G.busy ? true : null, onclick: guideRead }, G.busy ? nm + " is reading it" : G.parsed ? "Read it again" : "Read it with " + nm)));
+      } else {
+        const reply = el("textarea", { id: "gReply", placeholder: "Paste " + aiPoss() + " whole reply here" }); reply.value = G.reply;
+        reply.addEventListener("input", () => { G.reply = reply.value; });
+        const where = AI_URLS[SET.ai] ? nm : "your assistant";
+        b.push(el("p", { class: "g-lede" }, (SET.ai === "other" ? "Your AI assistant" : nm) + " turns your résumé into an editable page. Three quick steps:"),
+          stepLine(1, el("span", { class: "g-row" }, el("button", { class: "btn primary", type: "button", onclick: guideCopy }, "Copy the prompt" + (AI_URLS[SET.ai] ? " & open " + nm : "")))),
+          stepLine(2, el("p", null, "In " + where + ", attach your résumé file (PDF, Word or a screenshot), paste with ", pasteKey(), " and send."), pasteBox),
+          stepLine(3, el("label", { class: "g-field" }, "Paste " + aiPoss() + " whole reply here", reply), el("span", { class: "g-row" }, el("button", { class: "btn", type: "button", onclick: guidePreview }, "Preview"))));
+      }
+      b.push(el("p", { class: "g-status" + (G.tone ? " " + G.tone : ""), id: "gStatus", "aria-live": "polite" }, G.status));
+      if(G.parsed) b.push(el("div", { class: "g-preview" }, el("p", { class: "eyebrow" }, "Preview"), el("div", { class: "g-fit" }, plainPaper(G.parsed.data, G.parsed.design || sanitizeDesign(null)))));
+      f.push(back("ai"), el("button", { class: "btn ghost", type: "button", onclick: () => { G.parsed = { data: blank(), design: null }; guideAccept(); } }, "Skip: start from a blank template"),
+        el("span", { class: "right" }, next("Looks right →", guideAccept, !G.parsed)));
+    }
+
+    if(G.step === "look"){
+      const r = G.createdId && findR(G.createdId);
+      if(!r){ G.step = "resume"; renderGuide(); return; }
+      const looks = [];
+      if(G.parsed && G.parsed.design) looks.push(["original", "Your original's look", "Matched from your file" + (G.parsed.design.fontsSeen ? " (" + G.parsed.design.fontsSeen + ")." : "."), G.parsed.design]);
+      looks.push(["unmplyd", "unmplyd", "JetBrains Mono, numbered sections, a blue accent.", PRESETS.unmplyd], ["corpo", "Corpo slop", "Times New Roman, all black, plain. For when any design at all is a risk.", PRESETS.corpo]);
+      b.push(el("p", { class: "eyebrow" }, "Step 3 of 3"), el("h2", { id: "gTitle" }, "Pick a look"),
+        el("p", { class: "g-lede" }, "Change fonts and colors, or add your logo, anytime in Design."),
+        el("div", { class: "g-looks", role: "radiogroup", "aria-label": "Look" }, looks.map(([k, t, d, D]) => {
+          const dz = sanitizeDesign(Object.assign({}, D, { preset: k, logo: r.design.logo || null }));
+          return el("button", { class: "g-look" + (k === "corpo" ? " corpo" : ""), type: "button", role: "radio", "aria-checked": G.look === k ? "true" : "false",
+            onclick: () => { G.look = k; r.design = dz; r.savedAt = nowIso(); flush(); render(); renderGuide(); } },
+            el("div", { class: "g-fit g-thumb", "aria-hidden": "true" }, plainPaper(r.data, dz)), el("b", null, t), el("span", null, d));
+        })));
+      f.push(back("resume"), el("span", { class: "right" }, next("Next →", () => gGo("done"))));
+    }
+
+    if(G.step === "done"){
+      b.push(el("p", { class: "eyebrow" }, "All set"), el("h2", { id: "gTitle" }, "Your résumé is ready to edit"),
+        el("ul", { class: "g-points" },
+          el("li", null, el("b", null, "Edit: "), "click any text on the page. Enter adds a bullet, and Edit layout adds or removes jobs and sections."),
+          el("li", null, el("b", null, "Tailor: "), "Duplicate makes a copy for one job. Rename it in Details."),
+          el("li", null, el("b", null, "Edit with AI: "), aiName() + " suggests changes, like tighter bullets or a fit to a job posting. You see each change before it's applied."),
+          el("li", null, el("b", null, "History: "), "a version is saved before every AI edit or restore, and you can save your own."),
+          el("li", null, el("b", null, "Send it: "), "Download PDF makes a clean file that applicant-tracking systems read correctly."),
+          el("li", null, el("b", null, "Back it up: "), DESK ? "your library is saved on this computer, with a daily backup copy. Export backup makes a file you can keep anywhere else." : "everything lives in this browser, so use Export backup now and then. Clearing your browser data erases it.")));
+      f.push(back("look"), el("span", { class: "right" }, next("Start editing", closeGuide)));
+    }
+    $("gBody").replaceChildren(...b.filter(Boolean)); $("gFoot").replaceChildren(...f);
+    fitPapers();
+  }
+  function keyBox(){
+    const P = SET.provider, st = AIS && AIS[P], co = P === "openai" ? "OpenAI" : "Anthropic", nm = P === "openai" ? "ChatGPT" : "Claude";
+    const keyUrl = P === "openai" ? "https://platform.openai.com/api-keys" : "https://platform.claude.com/settings/keys";
+    const prov = el("select", null, el("option", { value: "anthropic" }, "Claude (Anthropic)"), el("option", { value: "openai" }, "ChatGPT (OpenAI)")); prov.value = P;
+    prov.addEventListener("change", () => { SET.provider = prov.value; saveSettings(); G.keyStatus = ""; G.keyTone = ""; renderGuide(); syncAskUi(); });
+    const box = el("div", { class: "g-box" }, el("label", { class: "g-field" }, "Which AI", prov));
+    if(st && st.connected){
+      box.append(el("div", { class: "g-row" }, el("span", { class: "chip good" }, "Connected"), el("span", null, nm + " key ending ", el("b", { class: "num" }, "…" + st.last4)),
+        el("button", { class: "btn ghost", type: "button", onclick: async () => { AIS = await DESK.ai.clearKey(P); G.keyStatus = "Key removed from this computer."; G.keyTone = ""; renderGuide(); } }, "Remove key")));
+    } else {
+      const inp = el("input", { type: "password", placeholder: "Paste your " + co + " API key", autocomplete: "off", spellcheck: "false" });
+      const save = el("button", { class: "btn primary", type: "button" }, "Save and test");
+      save.addEventListener("click", async () => {
+        save.disabled = true; save.classList.add("busy"); G.keyStatus = "Checking the key with " + co + "…"; G.keyTone = "";
+        const s0 = $("gKeyStatus"); if(s0){ s0.textContent = G.keyStatus; s0.className = "g-status"; }
+        const res = await DESK.ai.setKey(P, inp.value);
+        if(res && res.ok){ AIS = res.status; G.keyStatus = "Connected. " + nm + " is ready."; G.keyTone = "good"; renderGuide(); syncAskUi(); return; }
+        G.keyStatus = (res && res.error) || "That didn't work. Try again."; G.keyTone = "bad"; save.disabled = false; save.classList.remove("busy");
+        const s1 = $("gKeyStatus"); if(s1){ s1.textContent = G.keyStatus; s1.className = "g-status bad"; }
+      });
+      inp.addEventListener("keydown", (e) => { if(e.key === "Enter") save.click(); });
+      box.append(el("label", { class: "g-field" }, nm + " API key", inp), el("div", { class: "g-row" }, save, el("a", { href: keyUrl, target: "_blank", rel: "noopener", style: "font-size:12.5px" }, "Get a key from " + co + " ↗")),
+        ...(P === "anthropic" ? [el("p", { class: "g-small" }, "When you create the key, choose a workspace for it (Default is fine).")] : []));
+    }
+    box.append(el("p", { class: "g-status" + (G.keyTone ? " " + G.keyTone : ""), id: "gKeyStatus", "aria-live": "polite" }, G.keyStatus),
+      el("p", { class: "g-small" }, AIS && AIS.encryption === false ? "This computer has no secure key storage, so the key is kept in a plain file in the app's data folder. It's only ever sent to " + co + "." : "Your key is stored encrypted on this computer and is only ever sent to " + co + ". " + co + " bills you for what you use; each request typically costs cents, not dollars."));
+    const model = el("input", { value: SET.models[P], spellcheck: "false" });
+    model.addEventListener("change", () => { const v = model.value.trim(); SET.models[P] = MODEL_RE.test(v) ? v : DEFAULT_MODELS[P]; model.value = SET.models[P]; saveSettings(); });
+    box.append(el("details", null, el("summary", { class: "g-small", style: "cursor:pointer" }, "Advanced: which model"), el("label", { class: "g-field", style: "margin-top:8px" }, "Model (default " + DEFAULT_MODELS[P] + ")", model)));
+    return box;
+  }
+  async function guidePick(fl){
+    try { G.file = await readResumeFile(fl); G.parsed = null; G.status = ""; G.tone = ""; }
+    catch(err){ G.file = null; G.status = err.message; G.tone = "bad"; }
+    renderGuide();
+  }
+  async function guideCopy(){
+    const t = G.text.trim();
+    if(t && t.length < 40){ gStatus("That text is very short. Paste your whole résumé, or leave it empty and attach the file in the chat.", "bad"); return; }
+    if(await handOff(importPrompt(t))){ gStatus("Prompt copied." + (AI_URLS[SET.ai] ? " " + aiName() + " is opening in your browser." : "") + (t ? " Paste it and send." : " Attach your résumé, paste, and send."), "good"); if(!DESK) openLink($("gStatus")); }
+    else { G.reply = importPrompt(t); renderGuide(); gStatus("Copying was blocked, so the prompt is in the reply box. Copy it from there, then replace it with the reply.", "bad"); }
+  }
+  function guidePreview(){
+    const res = parseImport(G.reply);
+    if(res.error){ G.parsed = null; G.status = res.error; G.tone = "bad"; }
+    else { G.parsed = res; G.status = "Here's your résumé" + (res.design ? ", in your original's design" : "") + ". Check it against your original. You can fix anything later by clicking it."; G.tone = "good"; }
+    renderGuide();
+  }
+  async function guideRead(){
+    const t = G.text.trim();
+    if(!G.file && t.length < 40){ gStatus("Choose your résumé file, or paste its text.", "bad"); return; }
+    let prompt, file = null;
+    if(G.file && G.file.kind !== "docx"){ prompt = importPrompt(t); file = { name: G.file.name, type: G.file.type, data: G.file.data }; }
+    else prompt = importPrompt(G.file ? G.file.text : t);
+    Object.assign(G, { busy: true, parsed: null, status: aiName() + " is reading your résumé. This can take up to a minute.", tone: "" }); renderGuide();
+    try { const res = parseImport(await askAi(prompt, file)); if(res.error){ G.status = res.error; G.tone = "bad"; } else { G.parsed = res; G.status = "Here's your résumé" + (res.design ? ", in your original's design" : "") + ". Check it against your original. You can fix anything later by clicking it."; G.tone = "good"; } }
+    catch(err){ G.status = err.message; G.tone = "bad"; }
+    G.busy = false;
+    if(gdlg.open && G.step === "resume") renderGuide();
+  }
+  function guideAccept(){
+    if(!G.parsed) return;
+    const title = G.title.trim() || "Main résumé";
+    let r = G.createdId && findR(G.createdId);
+    if(r){ snapshot(r, "Before re-importing with the guide"); r.data = clone(G.parsed.data); r.title = title; if(G.parsed.design) r.design = sanitizeDesign(Object.assign({}, G.parsed.design, { logo: r.design.logo || null })); r.savedAt = nowIso(); }
+    else {
+      if(S.example){ S = normalize(null); E.id = null; }
+      r = { id: uid("r"), title, target: "", status: S.resumes.some(x => x.status === "current") ? "draft" : "current", notes: "Added with the guide on " + fmtDay(nowIso()) + ".",
+        design: G.parsed.design ? clone(G.parsed.design) : sanitizeDesign(null), data: clone(G.parsed.data), savedAt: nowIso(), created: nowIso() };
+      S.resumes.push(r); G.createdId = r.id;
+    }
+    S.openId = r.id; E.id = r.id; E.preview = null; flush(); render();
+    G.look = G.parsed.design ? "original" : (r.design.preset === "corpo" ? "corpo" : "unmplyd");
+    gGo("look");
+  }
+  // Dropping a file anywhere else must not navigate away from the app.
+  window.addEventListener("dragover", (e) => { if(e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+  window.addEventListener("drop", (e) => { if(e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+
   /* ---------- boot ---------- */
   S = readStore();
-  if(!S){ S = exampleData(); flush(); } else $("syncnote").textContent = "Saved in this browser";
+  if(!S){ S = exampleData(); flush(); }
+  else { $("syncnote").textContent = SAVED_WHERE; if(DESK && !DESK.library.initial) flush(); }
   pickDefault(); renderLibrary(); render(); status("");
+  if(DESK){
+    const bp = $("exampleBanner").querySelector("p"); if(bp && bp.lastChild) bp.lastChild.textContent = " for a made-up person. Click around and edit anything, then start fresh with your own résumé. Everything stays on this computer.";
+    DESK.onMenu((what) => { if(what === "guide") openGuide("welcome"); if(what === "ai") openGuide("ai", true); });
+    DESK.onSaved((info) => { if(info && info.name) toast("Saved " + info.name); });
+    refreshAiStatus().then(syncAskUi);
+  }
+  syncAskUi();
+  if(!SET.onboarded){
+    if(S.example || !S.resumes.length) openGuide("welcome");
+    else { SET.onboarded = true; saveSettings(); } // people who already have résumés don't need the welcome
+  }
 })();
 </script>
 </html>

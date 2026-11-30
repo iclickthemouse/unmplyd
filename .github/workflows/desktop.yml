@@ -1,0 +1,64 @@
+name: Desktop app
+
+# Builds the installers on Windows, macOS and Linux.
+# Run it from the Actions tab (Desktop app → Run workflow). With "release" ticked, the installers go into
+# a draft GitHub release named after "version" in package.json; check it, then publish it.
+# With "release" unticked, they're attached to the run as downloadable artifacts only.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Put the installers in a draft release
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    if: inputs.release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the draft release once, so every platform adds to the same one
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          if gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -qx "$v"; then
+            echo "Release $v already exists"
+          else
+            gh release create "$v" --draft --target "$GITHUB_SHA" --title "unmplyd ${v#v}" \
+              --notes "Download the installer for your computer below: unmplyd-Setup-*.exe for Windows, unmplyd-*-mac.dmg for a Mac, unmplyd-*-linux-x86_64.AppImage for Linux. The first time you open it, see the README for the one-time security prompt."
+          fi
+
+  build:
+    needs: draft
+    if: ${{ !cancelled() && (needs.draft.result == 'success' || needs.draft.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the installer
+        run: npx electron-builder --publish ${{ inputs.release && 'always' || 'never' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Unsigned builds. Add signing certificates here when the project has them.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unmplyd-${{ runner.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: error

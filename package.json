@@ -1,0 +1,87 @@
+{
+  "name": "unmplyd",
+  "productName": "unmplyd",
+  "version": "1.0.0",
+  "description": "Bespoke résumés you can edit on the page, and keep track of.",
+  "main": "desktop/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "unmplyd contributors",
+  "homepage": "https://github.com/iclickthemouse/unmplyd",
+  "repository": "github:iclickthemouse/unmplyd",
+  "scripts": {
+    "start": "electron .",
+    "test": "node desktop/test/run.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.unmplyd.desktop",
+    "productName": "unmplyd",
+    "copyright": "Copyright © 2026 unmplyd contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "fonts/**",
+      "vendor/**",
+      "desktop/main.js",
+      "desktop/preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "unmplyd-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "unmplyd"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "artifactName": "unmplyd-${version}-mac.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "unmplyd ${version}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office",
+      "artifactName": "unmplyd-${version}-linux-${arch}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "releaseType": "draft"
+    }
+  }
+}

@@ -24,3 +24,6 @@ SOFTWARE.
 
 The fonts in fonts/ (JetBrains Mono) are licensed separately under the
 SIL Open Font License 1.1. See fonts/OFL.txt.
+
+vendor/jspdf.umd.min.js is jsPDF 2.5.1, licensed under the MIT License.
+See vendor/jspdf.LICENSE.
